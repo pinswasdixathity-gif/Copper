@@ -1,0 +1,22 @@
+here  -- [[ สคริปต์เวอร์ชันแก้ขัด - เปิดใช้งานทันทีไร้หน้าต่างเมนู ]] --
+local Player = game.Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+local UIS = game:GetService("UserInputService")
+
+-- ระบบจะพิมพ์บอกในช่องแชทว่าสคริปต์ทำงานแล้ว
+game:GetService("TextChatService").TextChannels.RBXSystem:DisplayMessage("[ระบบ]: สคริปต์ทำงานแล้ว! Slide & E-Hop พร้อมใช้งาน", "System")
+
+-- ลูปทำงานอัตโนมัติ
+game:GetService("RunService").Heartbeat:Connect(function()
+    if Character and Humanoid and Humanoid.MoveDirection.Magnitude > 0 then
+        -- 1. ฟังก์ชัน Infinity Slide (สไลด์พุ่งไปข้างหน้าเรื่อยๆ)
+        Character.PrimaryPart.Velocity = Character.PrimaryPart.CFrame.LookVector * 60
+        
+        -- 2. ฟังก์ชัน E-Hop (ถ้ากด Spacebar ค้างไว้จะกระโดดรัวๆ เพิ่มความเร็ว)
+        if UIS:IsKeyDown(Enum.KeyCode.Space) and Humanoid.FloorMaterial ~= Enum.Material.Air then
+            Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            Character.PrimaryPart.Velocity = Character.PrimaryPart.Velocity + (Character.PrimaryPart.CFrame.LookVector * 5)
+        end
+    end
+end)
