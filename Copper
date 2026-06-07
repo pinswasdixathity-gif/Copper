@@ -1,0 +1,36 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "MM2 ภาษาไทย",
+   LoadingTitle = "กำลังโหลดสคริปต์...",
+   LoadingSubtitle = "ระบบป้องกันโดย Luarmor",
+   ConfigurationSaving = { Enabled = false }
+})
+
+local MainTab = Window:CreateTab("ฟังก์ชันหลัก (Main)", 4483362458)
+
+MainTab:CreateToggle({
+   Name = "ฟาร์มเหรียญอัตโนมัติ (Auto Farm)",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.AutoFarm = Value
+      -- โค้ดฟาร์มของคุณ
+   end
+})
+
+MainTab:CreateButton({
+   Name = "ฆ่าทุกคนในแมพ (Kill All)",
+   Callback = function()
+      -- โค้ดโจมตีฆาตกรของคุณ
+   end
+})
+
+local ESPTab = Window:CreateTab("มองทะลุ (ESP)", 4483345906)
+
+ESPTab:CreateToggle({
+   Name = "เปิดเผยบทบาท (Show Roles)",
+   CurrentValue = false,
+   Callback = function(Value)
+      -- โค้ดเช็คบทบาทของคุณ
+   end
+})
