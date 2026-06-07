@@ -1,0 +1,126 @@
+-- [[ สคริปต์เมนูภาษาไทยฉบับจัดเต็ม ]] --
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+local Window = OrionLib:MakeWindow({Name = "สคริปต์อีเวนต์สุดเทพ v1.0", HidePremium = false, SaveConfig = true, ConfigFolder = "EventScript"})
+
+-- [[ ตัวแปรระบบ ]] --
+local Player = game.Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+
+-- แท็บเมนูหลัก
+local MainTab = Window:MakeTab({
+	Name = "ฟังก์ชันหลัก",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+--- Horizontal Rule ---
+
+-- 1. ฟังก์ชัน Infinity Slide (สไลด์ไม่จำกัด)
+MainTab:AddToggle({
+	Name = "เปิดใช้งาน Infinity Slide (สไลด์ไม่จำกัด)",
+	Default = false,
+	Callback = function(Value)
+		_G.InfSlide = Value
+		task.spawn(function()
+			while _G.InfSlide do
+				task.wait(0.1)
+				-- ลอจิกจำลองการสไลด์ต่อเนื่อง (ปรับตามระบบโครงสร้างของตัวละคร)
+				if Humanoid and Humanoid.MoveDirection.Magnitude > 0 then
+					Character.PrimaryPart.Velocity = Character.PrimaryPart.CFrame.LookVector * 65 -- เพิ่มความเร็วตอนสไลด์
+				end
+			end
+		end)
+		
+		if Value then
+			OrionLib:MakeNotification({Name = "ระบบ", Content = "เปิดใช้งาน สไลด์ไม่จำกัด แล้ว!", Image = "rbxassetid://4483345998", Time = 3})
+		else
+			OrionLib:MakeNotification({Name = "ระบบ", Content = "ปิดใช้งาน สไลด์ไม่จำกัด แล้ว", Image = "rbxassetid://4483345998", Time = 3})
+		end
+	end    
+})
+
+-- 2. ฟังก์ชัน E-Hop (Bunny Hop อัตโนมัติเมื่อกดกระโดดค้าง)
+MainTab:AddToggle({
+	Name = "เปิดใช้งาน E-Hop (กระโดดเพิ่มความเร็ว)",
+	Default = false,
+	Callback = function(Value)
+		_G.EHop = Value
+		task.spawn(function()
+			while _G.EHop do
+				task.wait(0.05)
+				if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Space) then
+					if Humanoid.FloorMaterial ~= Enum.Material.Air then
+						Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+						Character.PrimaryPart.Velocity = Character.PrimaryPart.Velocity + (Character.PrimaryPart.CFrame.LookVector * 5)
+					end
+				end
+			end
+		end)
+		
+		if Value then
+			OrionLib:MakeNotification({Name = "ระบบ", Content = "เปิดใช้งาน E-Hop แล้ว! (กด Spacebar ค้างเพื่อโดดรัวๆ)", Image = "rbxassetid://4483345998", Time = 3})
+		else
+			OrionLib:MakeNotification({Name = "ระบบ", Content = "ปิดใช้งาน E-Hop แล้ว", Image = "rbxassetid://4483345998", Time = 3})
+		end
+	end    
+})
+
+--- Horizontal Rule ---
+
+-- แท็บเมนูเต้น (Emote Dance)
+local DanceTab = Window:MakeTab({
+	Name = "อนิเมชั่น / ท่าเต้น",
+	Icon = "rbxassetid://4483345998",
+	PremiumOnly = false
+})
+
+-- ฟังก์ชันสำหรับสั่งเต้น (ใช้คำสั่งระบบของ Roblox หรือโหลดอนิเมชั่น)
+local function PlayEmote(emoteName)
+	local chatService = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents")
+	if chatService then
+		-- ลองส่งคำสั่งผ่านระบบแชทเก่า
+		chatService.SayMessageRequest:FireServer("/e " .. emoteName, "All")
+	else
+		-- สำหรับระบบแชทใหม่ TextChatService
+		game:GetService("TextChatService").TextChannels.RBXSystem:DisplayMessage("กำลังใช้ท่าเต้น: " .. emoteName, "System")
+		-- หากต้องการโหลด Animation ตรงๆ สามารถใส่ ID เพิ่มเติมในส่วนนี้ได้ตามแมพนั้นๆ
+	end
+end
+
+DanceTab:AddButton({
+	Name = "🕺 ท่าเต้น 1 (Dance)",
+	Callback = function()
+		PlayEmote("dance")
+	end
+})
+
+DanceTab:AddButton({
+	Name = "🕺 ท่าเต้น 2 (Dance2)",
+	Callback = function()
+		PlayEmote("dance2")
+	end
+})
+
+DanceTab:AddButton({
+	Name = "🕺 ท่าเต้น 3 (Dance3)",
+	Callback = function()
+		PlayEmote("dance3")
+	end
+})
+
+DanceTab:AddButton({
+	Name = "😂 ท่าหัวเราะ (Laugh)",
+	Callback = function()
+		PlayEmote("laugh")
+	end
+})
+
+DanceTab:AddButton({
+	Name = "👋 ท่าโบกมือ (Wave)",
+	Callback = function()
+		PlayEmote("wave")
+	end
+})
+
+OrionLib:Init()
